@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="hreactapp.client/hreactapp.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="HReactApp.Server/HReactApp.Server.csproj" />
+</Solution>
