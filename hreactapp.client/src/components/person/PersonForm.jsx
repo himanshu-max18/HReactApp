@@ -1,62 +1,77 @@
 import { Save, RotateCcw } from 'lucide-react';
 
-const PersonForm = () => {
+const PersonForm = ({ methods, onFormReset, onFormSubmit }) => {
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = methods;
 
     return (
-        <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6" style={{ marginBottom: '5px' }}>
-            <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row gap-4">
-                    <div className="flex-1">
-                        <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
-                            First Name*
-                        </label>
-                        <input
-                            type="text"
-                            className="w-full px-4 py-3 rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2" placeholder="Enter first name"
-                        />
+        <form className="space-y-4" onSubmit={handleSubmit(onFormSubmit)}>
+            <input type="hidden" {...register("id")} />
 
-                        <p className="mt-1 text-sm text-red-600 flex items-center">
-                            FirstName required
-                        </p>
-                    </div>
-
-                    <div className="flex-1">
-                        <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
-                            Last Name*
-                        </label>
-                        <input
-                            type="text"
-                            id="lastName"
-                            name="lastName"
-
-                            className="w-full px-4 py-3 rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2" placeholder="Enter last name"
-                        />
-                        <p className="mt-1 text-sm text-red-600 flex items-center">
-                            LastName required
-                        </p>
-                    </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+                {/* First Name */}
+                <div className="flex-1 space-y-1.5">
+                    <label className="block text-xs font-medium text-gray-500">
+                        First name*
+                    </label>
+                    <input
+                        type="text"
+                        {...register("firstName", { required: true, maxLength: 30 })}
+                        placeholder="e.g. Rahul"
+                        className="w-full h-9 px-3 text-sm rounded-lg border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all"
+                    />
+                    {errors.firstName?.type === "required" && (
+                        <p className="text-xs text-red-500">First name is required</p>
+                    )}
+                    {errors.firstName?.type === "maxLength" && (
+                        <p className="text-xs text-red-500">Max 30 characters allowed</p>
+                    )}
                 </div>
 
-                {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                    <button
-                        type="submit"
-                        className="flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium rounded-lg hover:from-blue-600 hover:to-purple-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
-                    >
-                        <Save className="w-4 h-4 mr-2" />
-                    </button>
-
-                    <button
-                        type="button"
-                        className="flex items-center justify-center px-6 py-3 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
-                    >
-                        <RotateCcw className="w-4 h-4 mr-2" />
-                        Reset
-                    </button>
+                {/* Last Name */}
+                <div className="flex-1 space-y-1.5">
+                    <label className="block text-xs font-medium text-gray-500">
+                        Last name*
+                    </label>
+                    <input
+                        type="text"
+                        {...register("lastName", { required: true, maxLength: 30 })}
+                        placeholder="e.g. Sharma"
+                        className="w-full h-9 px-3 text-sm rounded-lg border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all"
+                    />
+                    {errors.lastName?.type === "required" && (
+                        <p className="text-xs text-red-500">Last name is required</p>
+                    )}
+                    {errors.lastName?.type === "maxLength" && (
+                        <p className="text-xs text-red-500">Max 30 characters allowed</p>
+                    )}
                 </div>
             </div>
-        </div>
+
+            {/* Buttons */}
+            <div className="flex items-center gap-2 pt-1">
+                <button
+                    type="submit"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 text-sm font-medium bg-gray-900 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                >
+                    <Save size={14} />
+                    Save
+                </button>
+                <button
+                    type="button"
+                    onClick={onFormReset}
+                    className="inline-flex items-center gap-1.5 h-9 px-4 text-sm font-medium text-gray-500 border border-gray-200 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors"
+                >
+                    <RotateCcw size={14} />
+                    Reset
+                </button>
+            </div>
+        </form>
     );
 };
 
-export default PersonForm
+export default PersonForm;
